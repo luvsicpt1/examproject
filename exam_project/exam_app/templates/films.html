@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>ფილმები და რეიტინგები</title>
+</head>
+<body>
+    <h1>🎬 ფილმების სია და რეიტინგები</h1>
+    <ul>
+        {% for movie in movies %}
+            <li>
+                <strong>{{ movie.title }}</strong> — IMDb: {{ movie.rating }}<br>
+                {% if movie.rating >= 8 %}
+                    <span class="good">კარგია</span>
+                {% else %}
+                    <span class="normal">ნორმალურია</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'home' %}">მთავარ გვერდზე დაბრუნება</a>
+</body>
+</html>
+
